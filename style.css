@@ -1,38 +1,97 @@
-/* 1.Reset browser defaults */
+/* 1. Reset browser defaults */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-
 }
 
 body {
-    font-family: 'Segoe UI', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: rgb(250, 100, 245);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: rgb(253, 186, 251);
     color: #1f1026;
 }
 
-/* Top Navigation Bar */
+/* =========================================
+   OPENING CURTAIN ANIMATION (STAYS FRAMING EDGES)
+   ========================================= */
+.curtain-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 9999;
+    pointer-events: none;
+    display: flex;
+    overflow: hidden;
+}
+
+.curtain-panel {
+    width: 50%;
+    height: 100%;
+    background: repeating-linear-gradient(90deg,
+            #240633 0px,
+            #4a1266 22px,
+            #320a47 45px,
+            #1e042b 68px);
+    box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.65), 0 0 25px rgba(243, 198, 255, 0.35);
+}
+
+/* Stops at -88% so 12% of the curtain stays visible on the left edge */
+.curtain-left {
+    border-right: 4px solid #f7b2ff;
+    animation: openLeftCurtain 1.8s cubic-bezier(0.77, 0, 0.175, 1) 0.3s forwards;
+}
+
+/* Stops at +88% so 12% of the curtain stays visible on the right edge */
+.curtain-right {
+    border-left: 4px solid #f7b2ff;
+    animation: openRightCurtain 1.8s cubic-bezier(0.77, 0, 0.175, 1) 0.3s forwards;
+}
+
+@keyframes openLeftCurtain {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-88%);
+    }
+}
+
+@keyframes openRightCurtain {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(88%);
+    }
+}
+
+/* =========================================
+   TOP NAVIGATION BAR
+   ========================================= */
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 20px 8%;
-    background-color: #40214d;
+    background-color: #2b0938;
     color: rgb(239, 238, 243);
 }
 
 header h1 {
     font-size: 1.6rem;
     letter-spacing: 1px;
-    background: transparent;
-
+    background: linear-gradient(90deg, #ffffff, #fdbafb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 nav {
     display: flex;
     gap: 28px;
-    /*Space between Home, About,Projects,Contact  */
 }
 
 nav a {
@@ -42,105 +101,139 @@ nav a {
     font-size: 1rem;
     background: transparent;
     border: none;
+    transition: color 0.25s ease;
 }
 
 nav a:hover {
-    color: #060308;
-    /*Lights up when you hover your mouse over it*/
+    color: #fdbafb;
     text-decoration: underline;
-
 }
 
 /* Hide hamburger icon on laptops/desktops */
 .hamburger {
     display: none;
     background: none;
+    border: none;
     color: #ffffff;
     font-size: 2rem;
     cursor: pointer;
 }
 
-/* Hero section(Left text + Right Slideshow) */
+/* =========================================
+   HERO SECTION (VIBRANT STAGE SPOTLIGHT)
+   ========================================= */
 .hero {
+    background-color: #360c49;
+    background-image:
+        radial-gradient(circle at center, rgba(253, 186, 251, 0.18) 0%, rgba(43, 9, 56, 0.55) 55%, rgba(28, 5, 38, 0.88) 100%),
+        url('./images/Sheila.png');
+    background-size: auto 76%;
+    background-position: center center;
+    background-repeat: no-repeat;
+    min-height: 88vh;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 85vh;
-    padding: 40px 8%;
-    gap: 50px;
+    padding: 35px 7%;
+    gap: 20px;
 }
 
-/* Left Column: Wide, readable textr */
+/* Top-left intro text inside a vibrant frosted glass card */
 .hero-text {
-    flex: 1;
-    max-width: 560px;
-
+    max-width: 280px;
+    align-self: flex-start;
+    margin-top: 15px;
+    padding: 20px;
+    border-radius: 16px;
+    background: rgba(43, 9, 56, 0.55);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(253, 186, 251, 0.35);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    z-index: 2;
 }
 
 .hero-text h2 {
-    font-size: 2.8rem;
-    color: #2b0938;
-    margin-bottom: 16px;
+    font-size: 2.5rem;
+    background: linear-gradient(90deg, #ffffff, #fdbafb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
 }
 
 .hero-text p {
-    font-size: 1.15rem;
-    line-height: 1.7;
-    margin-bottom: 30px;
+    font-size: 1.08rem;
+    line-height: 1.65;
+    color: #ffffff;
 }
 
-/* Buttons stacked neatly underneath the paragraph */
-.cta-group {
+/* Right column: Slideshow stacked above the CTA buttons */
+.hero-right {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
+    align-items: center;
+    gap: 18px;
+    z-index: 2;
+}
+
+/* Vibrant, glowing pill buttons matched to the 280px slideshow width */
+.cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 280px;
 }
 
 .btn-primary {
-    border: 2px solid #2b0938;
-    color: #2b0938;
-    padding: 14px 26px;
+    background: linear-gradient(135deg, #ff7ce5, #c86dd7);
+    color: #1f052b;
+    padding: 13px 24px;
     text-decoration: none;
-    font-weight: bold;
-    border-radius: 8px;
-
-}
-
-.btn-secondary {
-    border: 2px solid #2b0938;
-    color: #2b0938;
-    padding: 12px 24px;
-    text-decoration: none;
-    font-weight: bold;
-    border-radius: 8px;
+    font-weight: 800;
+    border-radius: 30px;
+    border: none;
+    box-shadow: 0 6px 20px rgba(255, 124, 229, 0.45);
+    display: inline-block;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .btn-primary:hover {
-    background-color: #2b0938;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255, 124, 229, 0.7);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(6px);
+    border: 2px solid #fdbafb;
     color: #ffffff;
+    padding: 11px 22px;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 30px;
+    display: inline-block;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
 
 .btn-secondary:hover {
-    background-color: #2b0938;
-    color: #ffffff;
+    background-color: #fdbafb;
+    color: #2b0938;
+    transform: translateY(-3px);
 }
 
-/* Right column: Slideshow */
+/* =========================================
+   SIDEWAYS SLIDING CAROUSEL
+   ========================================= */
 .hero-slideshow {
-
     position: relative;
-    height: 350px;
-    max-width: 400px;
-    /*Keeps it from getting too huge*/
-    border-radius: 16px;
+    width: 280px;
+    height: 250px;
+    flex-shrink: 0;
+    border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0 12px 30px rgba(43, 9, 56, 0.25);
-    background-color: #2b0938;
-    width: 100%;
-    /*makes the box stretch across the screen*/
-    margin: 20px auto;
-    border-radius: 15px;
+    background-color: rgba(36, 6, 51, 0.7);
+    border: 3px solid #fdbafb;
+    box-shadow: 0 0 28px rgba(253, 186, 251, 0.4);
 }
 
 .slide {
@@ -150,17 +243,30 @@ nav a:hover {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    /*  shows your full posters and photos without cutting off edges */
-    opacity: 0;
-    transition: opacity 0.6s ease-in-out;
-
+    padding: 8px;
+    box-sizing: border-box;
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 1.2s ease-in-out;
 }
 
+/* The photo currently on screen */
 .slide.active {
-    opacity: 1;
-
+    transform: translateX(0);
+    visibility: visible;
+    z-index: 2;
 }
 
+/* The photo sliding out to the left */
+.slide.prev {
+    transform: translateX(-100%);
+    visibility: visible;
+    z-index: 1;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
 footer {
     text-align: center;
     padding: 20px;
@@ -168,64 +274,100 @@ footer {
     color: #ffffff;
 }
 
+/* =========================================
+   MOBILE / COMPRESSED SCREEN VIEW
+   ========================================= */
 @media (max-width: 768px) {
 
-    /* Keep Sheila Solves on the left and '☰' on the right  */
+    /* Pull curtains slightly further on phones so they stay thin decorative edges */
+    @keyframes openLeftCurtain {
+        0% {
+            transform: translateX(0);
+        }
+
+        100% {
+            transform: translateX(-94%);
+        }
+    }
+
+    @keyframes openRightCurtain {
+        0% {
+            transform: translateX(0);
+        }
+
+        100% {
+            transform: translateX(94%);
+        }
+    }
+
+    /* Allow header to expand downward when the hamburger menu opens */
     header {
-        flex-direction: row;
+        flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
-        position: relative;
         padding: 18px 6%;
     }
 
-    /* Show the hamburger button on phones */
     .hamburger {
         display: block;
     }
 
-    /* Allow nav links to wrap neatly so contact me never gets cut off */
+    /* Static positioning pushes the page down smoothly instead of covering your slideshow */
     nav {
         display: none;
         flex-direction: column;
-        position: absolute;
-        top: 100%;
-        left: 0;
+        position: static;
         width: 100%;
-        background-color: #2b0938;
-        padding: 20px 0;
+        background-color: #1f0629;
+        border-radius: 12px;
+        margin-top: 14px;
+        padding: 18px 0;
         text-align: center;
-        gap: 18px;
-        z-index: 1000;
-        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
-
+        gap: 16px;
     }
 
-    /* Show the nav links when JavaScript adds the 'show' class */
     nav.show {
         display: flex;
     }
 
-    /* Stack the hero text above the slideshow instead of side-by-side */
+    /* Stack vertically: Intro text first -> Clear circle portrait -> Slideshow & Buttons */
     .hero {
-        flex-direction: column-reverse;
-        /*Puts the slideshow above the text*/
-        padding: 30px 5%;
-        gap: 35px;
+        flex-direction: column;
+        align-items: center;
         text-align: center;
+        background-image:
+            radial-gradient(circle at center 310px, rgba(253, 186, 251, 0.2) 0%, rgba(43, 9, 56, 0.75) 60%),
+            url('./images/Sheila.png');
+        background-size: 250px auto;
+        background-position: center 205px;
+        padding: 25px 6% 40px;
+        gap: 25px;
+        min-height: auto;
     }
 
-    /* center the CTA buttons on mobile */
-    .cta-group {
-        align-items: center;
+    .hero-text {
+        max-width: 100%;
+        align-self: center;
+        margin-top: 0;
+        margin-bottom: 265px;
+    }
+
+    .hero-text h2 {
+        font-size: 2.1rem;
+    }
+
+    .hero-right {
         width: 100%;
     }
 
-    /* Resize the slideshow so it fits comfortably on a phone screen */
     .hero-slideshow {
         width: 100%;
-        max-width: 100%;
-        height: 320px;
+        max-width: 340px;
+        height: 270px;
     }
 
+    .cta-group {
+        width: 100%;
+        justify-content: center;
+    }
 }
