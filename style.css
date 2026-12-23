@@ -1,51 +1,67 @@
-
 /* 1.Reset browser defaults */
-*{
+* {
     box-sizing: border-box;
-    margin:0;
+    margin: 0;
     padding: 0;
-     
+
 }
-body{
+
+body {
     font-family: 'Segoe UI', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color:rgb(250, 100, 245);
+    background-color: rgb(250, 100, 245);
     color: #1f1026;
 }
+
 /* Top Navigation Bar */
-header{
+header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 20px 8%;
     background-color: #40214d;
-    color:rgb(239, 238, 243);
+    color: rgb(239, 238, 243);
 }
-header h1{
+
+header h1 {
     font-size: 1.6rem;
-    letter-spacing:1px;
+    letter-spacing: 1px;
     background: transparent;
 
 }
 
-nav{
+nav {
     display: flex;
-    gap:28px;     /*Space between Home, About,Projects,Contact  */
+    gap: 28px;
+    /*Space between Home, About,Projects,Contact  */
 }
-nav a{
-    color:rgb(239, 238, 245);
+
+nav a {
+    color: rgb(239, 238, 245);
     text-decoration: none;
     font-weight: 600;
     font-size: 1rem;
     background: transparent;
     border: none;
 }
-nav a:hover{
-    color: #060308; /*Lights up when you hover your mouse over it*/
-    text-decoration:underline;
+
+nav a:hover {
+    color: #060308;
+    /*Lights up when you hover your mouse over it*/
+    text-decoration: underline;
 
 }
+
+/* Hide hamburger icon on laptops/desktops */
+.hamburger {
+    display: none;
+    background: none;
+    color: #ffffff;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
 /* Hero section(Left text + Right Slideshow) */
-.hero{
+.hero {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -53,83 +69,163 @@ nav a:hover{
     padding: 40px 8%;
     gap: 50px;
 }
+
 /* Left Column: Wide, readable textr */
-.hero-text{
+.hero-text {
     flex: 1;
     max-width: 560px;
 
 }
-.hero-text h2{
+
+.hero-text h2 {
     font-size: 2.8rem;
-    color:#2b0938;
+    color: #2b0938;
     margin-bottom: 16px;
 }
-.hero-text p{
+
+.hero-text p {
     font-size: 1.15rem;
     line-height: 1.7;
     margin-bottom: 30px;
 }
+
 /* Buttons stacked neatly underneath the paragraph */
-.cta-group{
+.cta-group {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap:14px;
+    gap: 14px;
 }
-.btn-primary{
-    border:2px solid #2b0938; 
+
+.btn-primary {
+    border: 2px solid #2b0938;
     color: #2b0938;
-    padding:14px 26px;
+    padding: 14px 26px;
     text-decoration: none;
     font-weight: bold;
     border-radius: 8px;
 
 }
-.btn-secondary{
-    border:2px solid #2b0938;
+
+.btn-secondary {
+    border: 2px solid #2b0938;
     color: #2b0938;
     padding: 12px 24px;
     text-decoration: none;
     font-weight: bold;
     border-radius: 8px;
 }
-.btn-primary:hover{
+
+.btn-primary:hover {
     background-color: #2b0938;
     color: #ffffff;
 }
-.btn-secondary:hover{
+
+.btn-secondary:hover {
     background-color: #2b0938;
     color: #ffffff;
 }
+
 /* Right column: Slideshow */
-.hero-slideshow{
-    flex:1;
+.hero-slideshow {
+
     position: relative;
-    height: 450px;
-    max-width: 500px;
+    height: 350px;
+    max-width: 400px;
+    /*Keeps it from getting too huge*/
     border-radius: 16px;
-    overflow:hidden;
-    box-shadow: 0 12px 30px rgba(43,9,56,0.25);
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(43, 9, 56, 0.25);
     background-color: #2b0938;
+    width: 100%;
+    /*makes the box stretch across the screen*/
+    margin: 20px auto;
+    border-radius: 15px;
 }
-.slide{
+
+.slide {
     position: absolute;
     top: 0;
-    left:0;
-    width:100%;
-    height:100%;
-    object-fit:contain; /*  shows your full posters and photos without cutting off edges */ 
-    opacity:0;
-    transition:opacity 1s ease-in-out;
-    
-}
-.slide.active{
-    opacity:1;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /*  shows your full posters and photos without cutting off edges */
+    opacity: 0;
+    transition: opacity 0.6s ease-in-out;
 
 }
-footer{
+
+.slide.active {
+    opacity: 1;
+
+}
+
+footer {
     text-align: center;
     padding: 20px;
     background-color: #2b0938;
     color: #ffffff;
+}
+
+@media (max-width: 768px) {
+
+    /* Keep Sheila Solves on the left and '☰' on the right  */
+    header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+        padding: 18px 6%;
+    }
+
+    /* Show the hamburger button on phones */
+    .hamburger {
+        display: block;
+    }
+
+    /* Allow nav links to wrap neatly so contact me never gets cut off */
+    nav {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #2b0938;
+        padding: 20px 0;
+        text-align: center;
+        gap: 18px;
+        z-index: 1000;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+
+    }
+
+    /* Show the nav links when JavaScript adds the 'show' class */
+    nav.show {
+        display: flex;
+    }
+
+    /* Stack the hero text above the slideshow instead of side-by-side */
+    .hero {
+        flex-direction: column-reverse;
+        /*Puts the slideshow above the text*/
+        padding: 30px 5%;
+        gap: 35px;
+        text-align: center;
+    }
+
+    /* center the CTA buttons on mobile */
+    .cta-group {
+        align-items: center;
+        width: 100%;
+    }
+
+    /* Resize the slideshow so it fits comfortably on a phone screen */
+    .hero-slideshow {
+        width: 100%;
+        max-width: 100%;
+        height: 320px;
+    }
+
 }

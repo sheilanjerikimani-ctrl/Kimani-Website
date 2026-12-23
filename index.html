@@ -11,7 +11,12 @@
 <body>
     <header>
         <h1>Sheila Solves</h1>
-        <nav>
+        <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation">
+            &#9776;
+            
+        </button>
+
+        <nav id="nav-menu">
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
             <a href="projects.html">Projects</a>
@@ -29,7 +34,7 @@
                     Practitioner and a Software Engineer Trainee at Moringa School.</p>
                 <div class="cta-group">
                     <a href="projects.html" class="btn-primary">Explore my projects</a>
-                    <a href="contact.html" class="btn-secondary">Let's connect!Your network is your networth!</a>
+                    <a href="contact.html" class="btn-secondary">Let's connect! Your network is your networth!</a>
                 </div>
 
 
@@ -96,6 +101,7 @@
     </footer>
 
     <script>
+        // 1. Slideshow logic
         const slides = document.querySelectorAll('.slide');
         let currentIndex = 0;
 
@@ -106,7 +112,17 @@
                 slides[currentIndex].classList.add('active');
             }, 3500);
         }
+
+        // 2. Hamburger menu toggle logic
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburgerBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('show');
+        });
     </script>
+
+
 
 
 
