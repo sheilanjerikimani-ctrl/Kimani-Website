@@ -1,14 +1,18 @@
-/* 1. Reset browser defaults */
+/* 1. Reset browser defaults & enable smooth scrolling */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: rgb(253, 186, 251);
-    color: #1f1026;
+    background-color: #2b0938;
+    color: #ffffff;
 }
 
 /* =========================================
@@ -70,14 +74,19 @@ body {
 }
 
 /* =========================================
-   TOP NAVIGATION BAR
+   TOP NAVIGATION BAR (STICKY FOR EASY SCROLLING)
    ========================================= */
 header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 20px 8%;
-    background-color: #2b0938;
+    background-color: rgba(43, 9, 56, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(253, 186, 251, 0.2);
     color: rgb(239, 238, 243);
 }
 
@@ -250,18 +259,194 @@ nav a:hover {
     transition: transform 1.2s ease-in-out;
 }
 
-/* The photo currently on screen */
 .slide.active {
     transform: translateX(0);
     visibility: visible;
     z-index: 2;
 }
 
-/* The photo sliding out to the left */
 .slide.prev {
     transform: translateX(-100%);
     visibility: visible;
     z-index: 1;
+}
+
+/* =========================================
+   CONSISTENT PAGE SECTIONS (ABOUT, PROJECTS, ETC.)
+   ========================================= */
+.page-section {
+    padding: 70px 10%;
+    background-color: #2b0938;
+    color: #ffffff;
+    border-top: 1px solid rgba(253, 186, 251, 0.15);
+    scroll-margin-top: 75px;
+}
+
+.page-section:nth-child(even) {
+    background-color: #360c49;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 35px;
+    background: linear-gradient(90deg, #ffffff, #fdbafb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(253, 186, 251, 0.35);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    line-height: 1.65;
+    color: #f4eef7;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.cards-grid .glass-card {
+    width: 100%;
+    margin: 0;
+}
+
+.glass-card h3 {
+    color: #fdbafb;
+    font-size: 1.3rem;
+    margin-bottom: 6px;
+}
+
+.card-subtitle {
+    font-size: 0.9rem;
+    color: #d8b4e2;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.glass-card p+p {
+    margin-top: 12px;
+}
+
+/* Skills Pills */
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.skill-pill {
+    background: rgba(253, 186, 251, 0.12);
+    border: 1px solid #fdbafb;
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* =========================================
+   CERTIFICATIONS & CREDLY BADGES GRID
+   ========================================= */
+/* Replace the .certs-grid / .photos section in your style.css with this: */
+
+/* =========================================
+   CERTIFICATIONS & CREDLY BADGES GRID
+   ========================================= */
+.certs-grid,
+.certs-photos .photos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 28px;
+    max-width: 1150px;
+    margin: 0 auto;
+    background: transparent;
+    /* Removes the big white box behind everything */
+    padding: 10px;
+}
+
+.badge-card {
+    background: rgba(255, 255, 255, 0.08);
+    /* Matches .cert-card purple glass */
+    border: 2px solid rgba(253, 186, 251, 0.5);
+    border-radius: 16px;
+    padding: 18px 20px;
+    min-width: 195px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.badge-card:hover {
+    transform: translateY(-5px);
+    border-color: #fdbafb;
+}
+
+/* Turns Credly's dark text white so it stands out on the purple card */
+.badge-card iframe {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+
+
+.cert-card {
+    background: rgba(255, 255, 255, 0.08);
+    /* Dark translucent glass so pink text is readable */
+    border: 2px solid rgba(253, 186, 251, 0.5);
+    border-radius: 16px;
+    padding: 18px;
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.cert-card:hover {
+    transform: translateY(-5px);
+    border-color: #fdbafb;
+}
+
+.cert-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    border-radius: 8px;
+    background-color: #1f0629;
+    padding: 6px;
+}
+
+.cert-card p {
+    margin-top: 14px;
+    font-weight: 700;
+    color: #fdbafb;
+    /* High contrast against the dark purple card */
+    font-size: 1rem;
+}
+
+.contact-card {
+    max-width: 650px;
+    margin: 0 auto;
+    text-align: center;
 }
 
 /* =========================================
@@ -271,15 +456,18 @@ footer {
     text-align: center;
     padding: 20px;
     background-color: #2b0938;
+    border-top: 1px solid rgba(253, 186, 251, 0.15);
     color: #ffffff;
 }
 
 /* =========================================
    MOBILE / COMPRESSED SCREEN VIEW
    ========================================= */
+/* =========================================
+   MOBILE / COMPRESSED SCREEN VIEW
+   ========================================= */
 @media (max-width: 768px) {
 
-    /* Pull curtains slightly further on phones so they stay thin decorative edges */
     @keyframes openLeftCurtain {
         0% {
             transform: translateX(0);
@@ -300,7 +488,6 @@ footer {
         }
     }
 
-    /* Allow header to expand downward when the hamburger menu opens */
     header {
         flex-wrap: wrap;
         justify-content: space-between;
@@ -312,7 +499,6 @@ footer {
         display: block;
     }
 
-    /* Static positioning pushes the page down smoothly instead of covering your slideshow */
     nav {
         display: none;
         flex-direction: column;
@@ -330,7 +516,6 @@ footer {
         display: flex;
     }
 
-    /* Stack vertically: Intro text first -> Clear circle portrait -> Slideshow & Buttons */
     .hero {
         flex-direction: column;
         align-items: center;
@@ -369,5 +554,198 @@ footer {
     .cta-group {
         width: 100%;
         justify-content: center;
+    }
+
+    .page-section {
+        padding: 50px 6%;
+    }
+
+    .cert-card {
+        width: 100%;
+        max-width: 340px;
+    }
+}
+
+/* =========================================
+   VERTICAL SOCIAL TIMELINE (CONTACT)
+   ========================================= */
+
+
+/* =========================================
+   LEFT CURTAIN PINNED SOCIAL SIDEBAR
+   ========================================= */
+.curtain-social-sidebar {
+    position: fixed;
+    left: 3%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 25px 0;
+    opacity: 0;
+    animation: fadeInSidebar 0.8s ease forwards 1.6s;
+    /* Appears right as the curtain opens */
+}
+
+@keyframes fadeInSidebar {
+    to {
+        opacity: 1;
+    }
+}
+
+/* The thin vertical glowing line running through the icons */
+.curtain-social-sidebar::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    background: linear-gradient(to bottom,
+            transparent,
+            #fdbafb 15%,
+            #fdbafb 85%,
+            transparent);
+    z-index: 1;
+}
+
+.timeline-node {
+    position: relative;
+    z-index: 2;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background-color: #1f0629;
+    border: 2px solid rgba(253, 186, 251, 0.55);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+}
+
+/* =========================================
+   CONTACT FORM STYLING
+   ========================================= */
+.contact-intro {
+    text-align: center;
+    color: #d8b4e2;
+    max-width: 600px;
+    margin: -15px auto 35px;
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.contact-card {
+    max-width: 580px;
+    margin: 0 auto;
+    padding: 32px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    text-align: left;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    color: #fdbafb;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(253, 186, 251, 0.4);
+    background-color: rgba(31, 6, 41, 0.75);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: rgba(216, 180, 226, 0.55);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #ff7ce5;
+    box-shadow: 0 0 14px rgba(255, 124, 229, 0.35);
+}
+
+.submit-btn {
+    align-self: center;
+    width: 100%;
+    max-width: 240px;
+    margin-top: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+/* Adjust size and edge position on mobile so it fits the narrower 3% curtain */
+@media (max-width: 768px) {
+    .curtain-social-sidebar {
+        left: 1.5%;
+        gap: 16px;
+    }
+
+    .timeline-node {
+        width: 36px;
+        height: 36px;
+        font-size: 0.95rem;
+    }
+}
+
+
+
+/* =========================================
+   CUSTOM CIRCULAR CURSOR
+   ========================================= */
+.custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 34px;
+    height: 34px;
+    border: 2px solid #ff7ce5;
+    background-color: rgba(255, 124, 229, 0.12);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease;
+    z-index: 10000;
+}
+
+.custom-cursor.hovered {
+    width: 52px;
+    height: 52px;
+    background-color: rgba(255, 124, 229, 0.25);
+    border-color: #fdbafb;
+}
+
+/* Hide custom cursor on touch devices / mobile */
+@media (max-width: 768px) {
+    .custom-cursor {
+        display: none;
     }
 }
