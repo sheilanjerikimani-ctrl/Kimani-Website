@@ -140,8 +140,8 @@ nav a:hover {
     background-image:
         radial-gradient(circle at center, rgba(253, 186, 251, 0.18) 0%, rgba(43, 9, 56, 0.55) 55%, rgba(28, 5, 38, 0.88) 100%),
         url('./images/LinkedProfile-noBG.png');
-    background-size: auto 76%;
-    background-position: center center;
+    background-size: auto 84%;
+    background-position: center bottom;
     background-repeat: no-repeat;
     min-height: 88vh;
     display: flex;
@@ -154,9 +154,9 @@ nav a:hover {
 
 /* Top-left intro text inside a vibrant frosted glass card */
 .hero-text {
-    max-width: 280px;
-    align-self: flex-start;
-    margin-top: 15px;
+    max-width: 310px;
+    align-self: center;
+    margin-top: 0;
     padding: 20px;
     border-radius: 16px;
     background: rgba(43, 9, 56, 0.55);
@@ -167,7 +167,7 @@ nav a:hover {
 }
 
 .hero-text h2 {
-    font-size: 2.5rem;
+    font-size: 2.2rem;
     background: linear-gradient(90deg, #ffffff, #fdbafb);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
