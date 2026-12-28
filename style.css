@@ -495,7 +495,11 @@ nav a:hover {
 
 @media (max-width: 768px) {
     .cv-viewer-wrapper {
-        height: 400px;
+        display: none;
+    }
+
+    .cv-actions {
+        margin-top: 0;
     }
 }
 
@@ -1061,5 +1065,59 @@ body.light-mode .hero {
     body.light-mode .hero {
         background-size: 100% 100%, 28px 28px, 28px 28px, 240px auto;
         background-position: center, center, center, center 275px;
+    }
+}
+
+/* =========================================
+   HEADER TITLE ("SHEILA SOLVES") ANIMATION
+   ========================================= */
+header h1 {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    max-width: 0;
+    border-right: 3px solid #fdbafb;
+    background: linear-gradient(90deg, #ffffff, #fdbafb, #ff7ce5, #ffffff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation:
+        typewriterTitle 1.4s steps(13, end) 1.5s forwards,
+        blinkCursor 0.8s step-end infinite,
+        shimmerText 4s linear infinite 2.9s;
+}
+
+body.light-mode header h1 {
+    border-right-color: #9333ea;
+    background: linear-gradient(90deg, #3b0764, #9333ea, #d946ef, #3b0764);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+@keyframes typewriterTitle {
+    from {
+        max-width: 0;
+    }
+    to {
+        max-width: 240px;
+    }
+}
+
+@keyframes blinkCursor {
+    0%, 100% {
+        border-color: transparent;
+    }
+    50% {
+        border-color: currentColor;
+    }
+}
+
+@keyframes shimmerText {
+    0% {
+        background-position: 0% center;
+    }
+    100% {
+        background-position: 200% center;
     }
 }
