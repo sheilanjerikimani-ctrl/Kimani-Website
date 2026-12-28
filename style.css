@@ -12,9 +12,6 @@ html {
     padding: 0;
 }
 
-html {
-    scroll-behavior: smooth;
-}
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -142,7 +139,7 @@ nav a:hover {
     background-color: #360c49;
     background-image:
         radial-gradient(circle at center, rgba(253, 186, 251, 0.18) 0%, rgba(43, 9, 56, 0.55) 55%, rgba(28, 5, 38, 0.88) 100%),
-        url('./images/Sheila.png');
+        url('./images/LinkedProfile-noBG.png');
     background-size: auto 76%;
     background-position: center center;
     background-repeat: no-repeat;
@@ -152,6 +149,7 @@ nav a:hover {
     justify-content: space-between;
     padding: 35px 7%;
     gap: 20px;
+
 }
 
 /* Top-left intro text inside a vibrant frosted glass card */
