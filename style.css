@@ -981,3 +981,85 @@ body.light-mode footer {
             url('./images/LinkedProfile-noBG.webp');
     }
 }
+
+/* =========================================
+   FLOATING TECH ELEMENTS & LIGHT MODE GRID
+   ========================================= */
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-tech-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.tech-float {
+    position: absolute;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: rgba(253, 186, 251, 0.35);
+    background: rgba(253, 186, 251, 0.06);
+    border: 1px solid rgba(253, 186, 251, 0.18);
+    animation: floatTech 7s ease-in-out infinite;
+}
+
+/* Make the floating tech badges pop cleanly in Light Mode */
+body.light-mode .tech-float {
+    color: #6b21a8;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(147, 51, 234, 0.28);
+    box-shadow: 0 6px 18px rgba(107, 33, 168, 0.08);
+    backdrop-filter: blur(4px);
+}
+
+/* Add a subtle architectural blueprint grid to the Light Mode hero */
+body.light-mode .hero {
+    background-color: #f5ecff;
+    background-image:
+        radial-gradient(circle at center, rgba(255, 255, 255, 0.35) 0%, rgba(243, 232, 255, 0.78) 65%, rgba(233, 213, 255, 0.95) 100%),
+        linear-gradient(rgba(147, 51, 234, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(147, 51, 234, 0.07) 1px, transparent 1px),
+        url('./images/LinkedProfile-noBG.webp');
+    background-size: 100% 100%, 36px 36px, 36px 36px, auto 84%;
+    background-position: center, center, center, center bottom;
+}
+
+/* Position each floating tech badge around the open spaces */
+.item-1 { top: 14%; left: 26%; animation-delay: 0s; }
+.item-2 { top: 18%; right: 27%; animation-delay: 1.2s; }
+.item-3 { bottom: 20%; left: 24%; animation-delay: 2.4s; }
+.item-4 { top: 48%; left: 32%; animation-delay: 1.8s; }
+.item-5 { top: 52%; right: 31%; animation-delay: 3.1s; }
+.item-6 { bottom: 16%; right: 26%; animation-delay: 0.7s; }
+
+@keyframes floatTech {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-14px) rotate(2deg);
+    }
+}
+
+/* Keep mobile view clean and uncluttered */
+@media (max-width: 768px) {
+    .item-4, .item-5 {
+        display: none;
+    }
+    .item-1 { top: 8%; left: 16%; }
+    .item-2 { top: 8%; right: 8%; }
+    .item-3 { bottom: 48%; left: 16%; }
+    .item-6 { bottom: 48%; right: 8%; }
+
+    body.light-mode .hero {
+        background-size: 100% 100%, 28px 28px, 28px 28px, 240px auto;
+        background-position: center, center, center, center 275px;
+    }
+}
