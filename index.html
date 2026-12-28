@@ -64,9 +64,12 @@
     <header>
         <h1>Sheila Solves</h1>
 
-        <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation">
-            ☰
-        </button>
+        <div class="header-controls">
+            <button id="theme-toggle" class="theme-btn" aria-label="Toggle light or dark mode" title="Switch Theme">☀️</button>
+            <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation">
+                ☰
+            </button>
+        </div>
 
         <nav id="nav-menu">
             <a href="#home">Home</a>
@@ -211,7 +214,7 @@
                     <p class="card-subtitle">VPC, EC2, Apache &amp; S3</p>
                     <p>Architected a custom VPC-hosted web portal on Amazon EC2 and S3 so coursemates can reliably
                         access and share lecture PDFs.</p>
-                    <a style="color: aliceblue ;"
+                    <a class="project-link"
                         href="https://class-notes-hub-software-engineering.s3.eu-north-1.amazonaws.com/index.html">Check
                         it out!</a>
 
@@ -388,6 +391,19 @@
         interactiveElements.forEach((el) => {
             el.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
             el.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
+        });
+
+        const themeToggleBtn = document.getElementById("theme-toggle");
+        if (localStorage.getItem("portfolio-theme") === "light") {
+            document.body.classList.add("light-mode");
+            themeToggleBtn.textContent = "🌙";
+        }
+
+        themeToggleBtn.addEventListener("click", () => {
+            document.body.classList.toggle("light-mode");
+            const isLight = document.body.classList.contains("light-mode");
+            themeToggleBtn.textContent = isLight ? "🌙" : "☀️";
+            localStorage.setItem("portfolio-theme", isLight ? "light" : "dark");
         });
     </script>
 </body>

@@ -802,3 +802,182 @@ footer {
         display: none;
     }
 }
+.project-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #fdbafb;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+body.light-mode .project-link {
+    color: #7e22ce;
+}
+
+/* =========================================
+   THEME TOGGLE BUTTON & LIGHT MODE OVERRIDES
+   ========================================= */
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.theme-btn {
+    background: rgba(253, 186, 251, 0.15);
+    border: 1px solid rgba(253, 186, 251, 0.5);
+    color: #ffffff;
+    font-size: 1.15rem;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.theme-btn:hover {
+    transform: scale(1.1);
+    background: rgba(253, 186, 251, 0.3);
+}
+
+.project-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #fdbafb;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* Light Mode Theme (Soft Lavender & Deep Plum) */
+body.light-mode {
+    background-color: #fbf7ff;
+    color: #240633;
+}
+
+body.light-mode header {
+    background-color: rgba(251, 247, 255, 0.94);
+    border-bottom: 1px solid rgba(74, 18, 102, 0.15);
+}
+
+body.light-mode header h1,
+body.light-mode .hero-text h2,
+body.light-mode .section-title {
+    background: linear-gradient(90deg, #3b0764, #9333ea);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+body.light-mode nav a {
+    color: #3b0764;
+}
+
+body.light-mode nav a:hover {
+    color: #9333ea;
+}
+
+body.light-mode .hamburger {
+    color: #3b0764;
+}
+
+body.light-mode .theme-btn {
+    background: rgba(147, 51, 234, 0.1);
+    border-color: rgba(147, 51, 234, 0.4);
+}
+
+body.light-mode .hero {
+    background-color: #f3e8ff;
+    background-image:
+        radial-gradient(circle at center, rgba(255, 255, 255, 0.45) 0%, rgba(243, 232, 255, 0.72) 60%, rgba(233, 213, 255, 0.92) 100%),
+        url('./images/LinkedProfile-noBG.webp');
+}
+
+body.light-mode .hero-text {
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(147, 51, 234, 0.25);
+    box-shadow: 0 8px 24px rgba(59, 7, 100, 0.1);
+}
+
+body.light-mode .hero-text p {
+    color: #240633;
+}
+
+body.light-mode .btn-secondary {
+    background: rgba(147, 51, 234, 0.1);
+    border-color: #7e22ce;
+    color: #3b0764;
+}
+
+body.light-mode .btn-secondary:hover {
+    background-color: #7e22ce;
+    color: #ffffff;
+}
+
+body.light-mode .page-section {
+    background-color: #fbf7ff;
+    color: #240633;
+    border-top: 1px solid rgba(147, 51, 234, 0.15);
+}
+
+body.light-mode .page-section:nth-child(even) {
+    background-color: #f3e8ff;
+}
+
+body.light-mode .glass-card,
+body.light-mode .badge-card,
+body.light-mode .cert-card {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(147, 51, 234, 0.25);
+    color: #240633;
+    box-shadow: 0 8px 24px rgba(59, 7, 100, 0.08);
+}
+
+body.light-mode .glass-card h3,
+body.light-mode .cert-card p,
+body.light-mode .form-group label,
+body.light-mode .project-link {
+    color: #6b21a8;
+}
+
+body.light-mode .card-subtitle,
+body.light-mode .contact-intro {
+    color: #581c87;
+}
+
+body.light-mode .skill-pill {
+    background: rgba(147, 51, 234, 0.1);
+    border-color: #9333ea;
+    color: #3b0764;
+}
+
+body.light-mode .badge-card iframe {
+    filter: none;
+}
+
+body.light-mode .form-group input,
+body.light-mode .form-group textarea {
+    background-color: #ffffff;
+    border-color: rgba(147, 51, 234, 0.35);
+    color: #240633;
+}
+
+body.light-mode footer {
+    background-color: #f3e8ff;
+    color: #3b0764;
+    border-top: 1px solid rgba(147, 51, 234, 0.15);
+}
+
+@media (max-width: 768px) {
+    body.light-mode nav {
+        background-color: #f3e8ff;
+        border: 1px solid rgba(147, 51, 234, 0.2);
+    }
+
+    body.light-mode .hero {
+        background-image:
+            radial-gradient(circle at center 380px, rgba(255, 255, 255, 0.45) 0%, rgba(243, 232, 255, 0.8) 60%),
+            url('./images/LinkedProfile-noBG.webp');
+    }
+}
