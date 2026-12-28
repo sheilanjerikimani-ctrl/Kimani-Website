@@ -139,7 +139,7 @@ nav a:hover {
     background-color: #360c49;
     background-image:
         radial-gradient(circle at center, rgba(253, 186, 251, 0.18) 0%, rgba(43, 9, 56, 0.55) 55%, rgba(28, 5, 38, 0.88) 100%),
-        url('./images/LinkedProfile-noBG.png');
+        url('./images/LinkedProfile-noBG.webp');
     background-size: auto 84%;
     background-position: center bottom;
     background-repeat: no-repeat;
@@ -194,8 +194,8 @@ nav a:hover {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-start;
-    gap: 10px;
-    max-width: 18px;
+    gap: 12px;
+    max-width: 20px;
 }
 
 .btn-primary {
@@ -234,6 +234,12 @@ nav a:hover {
     color: #2b0938;
     transform: translateY(-3px);
 }
+
+.btn-primary,
+.btn-secondary {
+    white-space: nowrap;
+}
+
 
 /* =========================================
    SIDEWAYS SLIDING CAROUSEL
@@ -566,40 +572,33 @@ footer {
         align-items: center;
         text-align: center;
         background-image:
-            radial-gradient(circle at center 310px, rgba(253, 186, 251, 0.2) 0%, rgba(43, 9, 56, 0.75) 60%),
-            url('./images/Sheila.png');
-        background-size: 250px auto;
-        background-position: center 205px;
-        padding: 25px 6% 40px;
+            radial-gradient(circle at center 380px, rgba(253, 186, 251, 0.22) 0%, rgba(43, 9, 56, 0.72) 60%),
+            url('./images/LinkedProfile-noBG.webp');
+        background-size: 240px auto;
+        background-position: center 275px;
+        padding: 25px 10% 40px;
         gap: 25px;
         min-height: auto;
     }
 
     .hero-text {
-        max-width: 100%;
+        width: 100%;
+        max-width: 360px;
         align-self: center;
         margin-top: 0;
-        margin-bottom: 265px;
+        margin-bottom: 295px;
+        padding: 20px 18px;
     }
 
     .hero-text h2 {
-        font-size: 2.1rem;
-    }
-
-    .hero-right {
-        width: 100%;
-    }
-
-    .hero-slideshow {
-        width: 100%;
-        max-width: 340px;
-        height: 270px;
+        font-size: 2rem;
     }
 
     .cta-group {
         width: 100%;
         justify-content: center;
     }
+
 
     .page-section {
         padding: 50px 6%;
